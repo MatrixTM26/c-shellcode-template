@@ -3,13 +3,13 @@
 #include <string.h>
 #include <sys/mman.h>
 
-// Binary instruction for payload
-// This is a simple x86 (32-bit) payload that does nothing harmful.
 // In a real scenario, this would contain machine opcodes to perform some action.
 // \x90 = NOP (No Operation)
 // \xc3 = RET (Return)
 
-unsigned char payload[] = "\x90\x90\x90\x90\xc3";
+// example for x86_64 (64-bit) architecture:
+// This payload is a simple example that prints "Hello, World!" to the console.
+unsigned char payload[] = "\x48\xc7\xc0\x01\x00\x00\x00\x48\xc7\xc7\x01\x00\x00\x00\x48\x8d\x35\x12\x00\x00\x00\x48\xc7\xc2\x0e\x00\x00\x00\x0f\x05\x48\xc7\xc0\x3c\x00\x00\x00\x48\x31\xff\x0f\x05\x48\x65\x6c\x6c\x6f\x2c\x20\x57\x6f\x72\x6c\x64\x21\x0a";
 
 void debug() {
     printf("[*] Debug: Payload size is %zu bytes\n", sizeof(payload));
